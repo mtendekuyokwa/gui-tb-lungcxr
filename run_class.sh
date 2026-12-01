@@ -54,7 +54,7 @@ fi
 .venv/bin/flask --app wsgi seed
 
 echo
-echo "Passwords for a fresh seed are in server/instance/dev-credentials.txt"
+echo "Demo logins: admin@lungcxr.local / lungcxr-admin, doctor1@lungcxr.local / lungcxr-doctor1, doctor2@lungcxr.local / lungcxr-doctor2"
 echo
 
 if [[ "$MODE" == "once" ]]; then

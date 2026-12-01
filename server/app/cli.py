@@ -1,5 +1,3 @@
-import secrets
-
 import click
 
 from .extensions import db
@@ -35,18 +33,19 @@ def register(app):
 
     @app.cli.command("seed")
     def seed():
-        """Development only: one admin and two doctors with random passwords."""
+        """Development and marking only: one admin and two doctors with fixed
+        demo passwords (listed in the installation guide). Never run this on
+        a deployed server."""
         db.create_all()
         accounts = [
-            ("admin@lungcxr.local", "Hospital Admin", ROLE_ADMIN),
-            ("doctor1@lungcxr.local", "Doctor One", ROLE_DOCTOR),
-            ("doctor2@lungcxr.local", "Doctor Two", ROLE_DOCTOR),
+            ("admin@lungcxr.local", "Hospital Admin", ROLE_ADMIN, "lungcxr-admin"),
+            ("doctor1@lungcxr.local", "Doctor One", ROLE_DOCTOR, "lungcxr-doctor1"),
+            ("doctor2@lungcxr.local", "Doctor Two", ROLE_DOCTOR, "lungcxr-doctor2"),
         ]
-        for email, full_name, role in accounts:
+        for email, full_name, role, password in accounts:
             if User.query.filter_by(email=email).first():
                 click.echo(f"exists   {email}")
                 continue
-            password = secrets.token_urlsafe(9)
             _add_user(email, full_name, role, password)
             click.echo(f"created  {email}  password: {password}")
         db.session.commit()
